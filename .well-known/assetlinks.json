@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.librettosays.app",
+      "sha256_cert_fingerprints": [
+        "CC:BE:77:3C:A4:9C:EF:C1:2F:67:52:66:F1:FE:1E:EA:C9:6F:45:96:98:72:D7:92:65:70:47:A2:F9:58:A2:92"
+      ]
+    }
+  }
+]
