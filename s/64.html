@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casta diva — Bellini · LibrettoSays</title>
+<meta name="description" content="LibrettoSays — 성악 가사 풀이 · Lyrics, pronunciation and translation for singers">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LibrettoSays">
+<meta property="og:title" content="Casta diva — Bellini">
+<meta property="og:description" content="LibrettoSays — 성악 가사 풀이 · Lyrics, pronunciation and translation for singers">
+<meta property="og:image" content="https://app.librettosays.com/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:url" content="https://app.librettosays.com/s/64">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+  :root { color-scheme: light dark; --bg:#F6F1E7; --ink:#111; --sub:#666B70; --rule:#111; --green:#1F7A3D; --pill:#E9E3D6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121212; --ink:#F2F2F2; --sub:#A0A4A8; --rule:#F2F2F2; --green:#3FA563; --pill:#2A2A2A; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px 22px; }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .logo { width: 210px; max-width: 70%; height: auto; display: block; margin: 0 auto 28px; }
+  @media (prefers-color-scheme: dark) { .logo { content: url(/logo-dark.png); } }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.3px; }
+  .sub { font-size: 13px; letter-spacing: 0.6px; color: var(--sub); margin: 0 0 22px; }
+  hr { border: 0; border-top: 1.5px solid var(--rule); margin: 0 0 24px; }
+  .lead { font-size: 15px; line-height: 1.6; color: var(--sub); margin: 0 0 24px; }
+  a.btn { display: block; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 18px; border-radius: 12px; margin: 0 0 10px; }
+  a.primary { background: var(--green); color: #fff; }
+  a.secondary { background: var(--pill); color: var(--ink); }
+  .stores { font-size: 13px; color: var(--sub); margin-top: 18px; }
+  .stores a { color: var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/logo.png" alt="LibrettoSays" width="420" height="97">
+  <h1>Casta diva</h1>
+  <p class="sub">BELLINI</p>
+  <hr>
+  <p class="lead" id="lead"></p>
+  <a class="btn primary" id="open" href="#"></a>
+  <a class="btn secondary" id="get" href="https://www.librettosays.com"></a>
+  <p class="stores" id="stores"></p>
+</main>
+<script>
+(function () {
+  var NO = 64;
+  var PLAY = "https://play.google.com/store/apps/details?id=com.librettosays.app";
+  var IOS = "";
+  var SITE = "https://www.librettosays.com";
+  var ko = /^ko/i.test(navigator.language || '');
+  var T = ko
+    ? { lead: '성악 가사의 발음·문장 번역·단어 풀이를 한 화면에서 보는 앱입니다.', open: 'LibrettoSays 앱에서 열기', get: '앱 설치하기', play: 'Google Play', ios: 'App Store', site: '공식 사이트' }
+    : { lead: 'Pronunciation, line-by-line translation and word notes for classical vocal lyrics, on one screen.', open: 'Open in LibrettoSays', get: 'Get the app', play: 'Google Play', ios: 'App Store', site: 'Official site' };
+  document.documentElement.lang = ko ? 'ko' : 'en';
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var path = NO ? 's/' + NO : '';
+  var store = android ? PLAY : ios ? (IOS || SITE) : SITE;
+  var appUrl = android
+    ? 'intent://' + path + '#Intent;scheme=librettosays;package=com.librettosays.app;S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end'
+    : 'librettosays://' + path;
+  document.getElementById('lead').textContent = T.lead;
+  var open = document.getElementById('open');
+  open.textContent = T.open;
+  open.href = appUrl;
+  if (!android && !ios) open.style.display = 'none';
+  var get = document.getElementById('get');
+  get.textContent = T.get;
+  get.href = store;
+  var links = ['<a href="' + PLAY + '">' + T.play + '</a>'];
+  if (IOS) links.push('<a href="' + IOS + '">' + T.ios + '</a>');
+  links.push('<a href="' + SITE + '">' + T.site + '</a>');
+  document.getElementById('stores').innerHTML = links.join(' · ');
+  // 앱이 있으면 링크를 누를 때 이미 앱이 열린다. 이 페이지가 보인다는 것은 앱이 없거나(→ 스토어),
+  // 카카오톡 같은 앱 안 브라우저라는 뜻. 안드로이드는 앱이 있으면 앱, 없으면 플레이스토어로 한 번에 간다.
+  if (android) location.replace(appUrl);
+  else if (ios && IOS) location.replace(IOS);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "AF2H9WPJ77.com.librettosays.app",
+        "appIDs": [
+          "AF2H9WPJ77.com.librettosays.app"
+        ],
+        "paths": [
+          "/s/*"
+        ],
+        "components": [
+          {
+            "/": "/s/*",
+            "comment": "곡 공유 링크"
+          }
+        ]
+      }
+    ]
+  }
+}
