@@ -30,6 +30,7 @@
   .sub { font-size: 13px; letter-spacing: 0.6px; color: var(--sub); margin: 0 0 22px; }
   hr { border: 0; border-top: 1.5px solid var(--rule); margin: 0 0 24px; }
   .lead { font-size: 15px; line-height: 1.6; color: var(--sub); margin: 0 0 24px; }
+  .soon { font-size: 16px; font-weight: 700; margin: 0 0 24px; }
   a.btn { display: block; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 18px; border-radius: 12px; margin: 0 0 10px; }
   a.primary { background: var(--green); color: #fff; }
   a.secondary { background: var(--pill); color: var(--ink); }
@@ -44,6 +45,7 @@
   <p class="sub">SCHUMANN</p>
   <hr>
   <p class="lead" id="lead"></p>
+  <p class="soon" id="soon" hidden></p>
   <a class="btn primary" id="open" href="#"></a>
   <a class="btn secondary" id="get" href="https://www.librettosays.com"></a>
   <p class="stores" id="stores"></p>
@@ -53,15 +55,17 @@
   var NO = 211;
   var PLAY = "https://play.google.com/store/apps/details?id=com.librettosays.app";
   var IOS = "https://apps.apple.com/app/id6840572361";
+  var IOS_RELEASED = false;
   var SITE = "https://www.librettosays.com";
   var ko = /^ko/i.test(navigator.language || '');
   var T = ko
-    ? { lead: '성악 가사의 발음·문장 번역·단어 풀이를 한 화면에서 보는 앱입니다.', open: 'LibrettoSays 앱에서 열기', get: '앱 설치하기', play: 'Google Play', ios: 'App Store', site: '공식 사이트' }
-    : { lead: 'Pronunciation, line-by-line translation and word notes for classical vocal lyrics, on one screen.', open: 'Open in LibrettoSays', get: 'Get the app', play: 'Google Play', ios: 'App Store', site: 'Official site' };
+    ? { lead: '성악 가사의 발음·문장 번역·단어 풀이를 한 화면에서 보는 앱입니다.', open: 'LibrettoSays 앱에서 열기', get: '앱 설치하기', play: 'Google Play', ios: 'App Store', site: '공식 사이트', soon: '아이폰·아이패드용 앱은 준비 중입니다.', test: '시험용 앱에서 열기' }
+    : { lead: 'Pronunciation, line-by-line translation and word notes for classical vocal lyrics, on one screen.', open: 'Open in LibrettoSays', get: 'Get the app', play: 'Google Play', ios: 'App Store', site: 'Official site', soon: 'The iPhone and iPad app is coming soon.', test: 'Open in the test app' };
   document.documentElement.lang = ko ? 'ko' : 'en';
   var ua = navigator.userAgent || '';
   var android = /Android/i.test(ua);
   var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var iosSoon = ios && !IOS_RELEASED;
   var path = NO ? 's/' + NO : '';
   var store = android ? PLAY : ios ? (IOS || SITE) : SITE;
   var appUrl = android
@@ -75,14 +79,23 @@
   var get = document.getElementById('get');
   get.textContent = T.get;
   get.href = store;
+  if (iosSoon) {
+    var soon = document.getElementById('soon');
+    soon.textContent = T.soon;
+    soon.hidden = false;
+    get.style.display = 'none';
+    // TestFlight로 앱을 설치한 사람이 앱 안 브라우저에서 들어온 경우를 위해 남겨 둔다.
+    open.textContent = T.test;
+    open.className = 'btn secondary';
+  }
   var links = ['<a href="' + PLAY + '">' + T.play + '</a>'];
-  if (IOS) links.push('<a href="' + IOS + '">' + T.ios + '</a>');
+  if (IOS && !iosSoon) links.push('<a href="' + IOS + '">' + T.ios + '</a>');
   links.push('<a href="' + SITE + '">' + T.site + '</a>');
   document.getElementById('stores').innerHTML = links.join(' · ');
   // 앱이 있으면 링크를 누를 때 이미 앱이 열린다. 이 페이지가 보인다는 것은 앱이 없거나(→ 스토어),
   // 카카오톡 같은 앱 안 브라우저라는 뜻. 안드로이드는 앱이 있으면 앱, 없으면 플레이스토어로 한 번에 간다.
   if (android) location.replace(appUrl);
-  else if (ios && IOS) location.replace(IOS);
+  else if (ios && IOS && IOS_RELEASED) location.replace(IOS);
 })();
 </script>
 </body>
